@@ -4,8 +4,8 @@ export interface Project {
   description: string;
   category: 'Full Stack & Backend' | 'Frontend';
   tags: string[];
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
   githubUrl?: string;
   liveUrl?: string;
   featured: boolean;
@@ -232,8 +232,6 @@ export const portfolioData = {
       title: 'Food Ordering REST API',
       category: 'Full Stack & Backend',
       featured: true,
-      image: '/projects/food-ordering-api.svg',
-      imageAlt: 'Food Ordering REST API endpoint tester and JSON order response preview',
       description:
         'RESTful backend architecture built for a food delivery and restaurant ecosystem. Includes JWT-based user authentication, role-based controls, restaurant directory, menu management, order placement, and CRUD operations.',
       tags: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT', 'REST APIs', 'Postman'],
@@ -246,21 +244,18 @@ export const portfolioData = {
       ],
     },
     {
-      id: 'asus-laptop-clone',
-      title: 'ASUS Laptop Website Clone',
+      id: 'crud-todo-app',
+      title: 'CRUD Todo Application',
       category: 'Frontend',
       featured: true,
-      image: '/projects/asus-laptop-clone.svg',
-      imageAlt: 'ASUS Laptop Website Clone responsive storefront interface preview',
       description:
-        'Responsive showcase website clone for ASUS ROG & ZenBook laptops featuring structured product sections, specification grids, smooth navigation, and a mobile-first layout.',
-      tags: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap', 'Responsive Web Design'],
-      liveUrl: 'https://jade-pavlova-8f316d.netlify.app/',
-      githubUrl: 'https://github.com/chavdaamit/asus-laptop',
+        'Interactive React task management application supporting complete Create, Read, Update, and Delete (CRUD) operations with clean state management and a responsive user interface.',
+      tags: ['React.js', 'JavaScript', 'CSS3', 'CRUD', 'Netlify'],
+      liveUrl: 'https://crud-todo-live.netlify.app/',
+      githubUrl: 'https://github.com/chavdaamit/03-React/tree/main/07_crud_todo',
       highlights: [
-        'Responsive layout adapting from mobile to desktop displays',
-        'Product showcase sections and specification grid',
-        'Interactive navigation bar and layout components',
+        'Create, read, update, and delete tasks with instant UI updates',
+        'Modular React components with clean state handling',
         'Deployed live on Netlify',
       ],
     },
@@ -269,8 +264,6 @@ export const portfolioData = {
       title: 'Secure JWT Authentication System',
       category: 'Full Stack & Backend',
       featured: true,
-      image: '/projects/jwt-authentication.svg',
-      imageAlt: 'Secure JWT Authentication System bcrypt and token verification pipeline preview',
       description:
         'Modular authentication and authorization service built with Node.js, Express.js, and MongoDB. Implements password hashing with bcrypt, JWT signing & verification, and route guard middleware.',
       tags: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT', 'Bcrypt'],
@@ -283,12 +276,26 @@ export const portfolioData = {
       ],
     },
     {
+      id: 'blog-management-system',
+      title: 'Blog Management System',
+      category: 'Frontend',
+      featured: true,
+      description:
+        'React-based blog management web application featuring a login flow, post creation and editing workflows, and organized content management deployed live on Netlify.',
+      tags: ['React.js', 'JavaScript', 'CSS3', 'Authentication', 'CRUD', 'Netlify'],
+      liveUrl: 'https://stunning-frangollo-393776.netlify.app/login',
+      githubUrl: 'https://github.com/chavdaamit/03-React/tree/main/Blog_project',
+      highlights: [
+        'User login route and authenticated blog management flow',
+        'Create, view, edit, and delete blog posts',
+        'Deployed live on Netlify',
+      ],
+    },
+    {
       id: 'ecommerce-project',
       title: 'Full-Featured E-Commerce Platform',
       category: 'Full Stack & Backend',
       featured: true,
-      image: '/projects/ecommerce-project.svg',
-      imageAlt: 'Full-Featured E-Commerce Platform catalog and shopping cart UI preview',
       description:
         'Interactive online retail web application featuring catalog filtering, cart management, item quantity updates, and dynamic order total calculations.',
       tags: ['React.js', 'JavaScript', 'Bootstrap', 'REST APIs', 'State Management'],
@@ -301,30 +308,10 @@ export const portfolioData = {
       ],
     },
     {
-      id: 'html-css-exam-showcase',
-      title: 'Responsive Web Portal Showcase',
-      category: 'Frontend',
-      featured: false,
-      image: '/projects/web-portal-showcase.svg',
-      imageAlt: 'Archivanta Responsive Web Portal CSS Grid showcase preview',
-      description:
-        'Multi-section responsive web portal (Archivanta) built to demonstrate structured CSS Grid layouts, Flexbox alignment, typography hierarchy, and mobile responsiveness.',
-      tags: ['HTML5', 'CSS3', 'Bootstrap', 'Flexbox', 'CSS Grid', 'Netlify'],
-      liveUrl: 'https://graceful-naiad-6cc6eb.netlify.app/',
-      githubUrl: 'https://github.com/chavdaamit/html-css-exam',
-      highlights: [
-        'Semantic HTML5 structure for readability and accessibility',
-        'Fluid CSS Grid and responsive media query breakpoints',
-        'Deployed live on Netlify',
-      ],
-    },
-    {
       id: 'event-management',
       title: 'Event Management Practical System',
       category: 'Full Stack & Backend',
       featured: false,
-      image: '/projects/event-management.svg',
-      imageAlt: 'Event Management Practical System schedule and attendee API preview',
       description:
         'Backend management system for scheduling events, tracking attendees, and managing registrations with MongoDB and Mongoose persistence.',
       tags: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'REST APIs'],
