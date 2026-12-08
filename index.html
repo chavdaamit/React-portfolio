@@ -1,29 +1,45 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="https://avatars.githubusercontent.com/u/215827427?v=4" />
+    <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/215827427?v=4" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Amit Chavda | Full Stack & MERN Developer</title>
-    <meta name="description" content="Portfolio of Amit Chavda - Full Stack Developer specializing in React, TypeScript, Node.js, Express, MongoDB, and REST APIs." />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#050814" />
+    <title>Amit Chavda | Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Amit Chavda — Full Stack Developer from Bhavnagar, Gujarat specializing in React.js, Redux, Node.js, Express.js, MongoDB, Mongoose, and REST APIs."
+    />
+    <meta property="og:title" content="Amit Chavda | Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Full Stack Developer skilled in HTML5, CSS3, Bootstrap, JavaScript, React.js, Redux, Node.js, Express.js, MongoDB, Mongoose, and REST APIs."
+    />
+    <meta property="og:type" content="website" />
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <script>
-      (function() {
-        const storedTheme = localStorage.getItem('theme');
-        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (storedTheme === 'dark' || (!storedTheme && systemDark)) {
+      (function () {
+        try {
+          const storedTheme = localStorage.getItem('theme');
+          if (storedTheme === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
           document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
         }
       })();
     </script>
   </head>
-  <body class="bg-slate-50 text-slate-900 dark:bg-[#0b0f19] dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-300">
+  <body class="bg-slate-50 text-slate-900 dark:bg-[#050814] dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-300">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

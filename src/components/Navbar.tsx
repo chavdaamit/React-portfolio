@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Sun, Moon, Menu, X, FileText } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { portfolioData } from '../data/portfolioData';
@@ -9,171 +9,291 @@ interface NavbarProps {
   onOpenResume: () => void;
 }
 
+const NAV_LINKS = [
+  { name: 'Home', href: '#home', id: 'home' },
+  { name: 'About', href: '#about', id: 'about' },
+  { name: 'Skills', href: '#skills', id: 'skills' },
+  { name: 'Projects', href: '#projects', id: 'projects' },
+  { name: 'Experience', href: '#experience', id: 'experience' },
+  { name: 'Contact', href: '#contact', id: 'contact' },
+];
+
 export const Navbar: React.FC<NavbarProps> = ({ darkMode, setDarkMode, onOpenResume }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
+  const [activeSection, setActiveSection] = useState('home');
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
+  // Header scroll state + Scrollspy (syncs active section & aria-current)
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 24);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
-      const sections = ['hero', 'about', 'skills', 'projects', 'github', 'contact'];
-      const scrollPosition = window.scrollY + 100;
+    const sectionElements = NAV_LINKS.map((link) => document.getElementById(link.id)).filter(
+      (el): el is HTMLElement => Boolean(el)
+    );
 
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section);
-            break;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
           }
         }
+      },
+      {
+        rootMargin: '-38% 0px -52% 0px',
+        threshold: 0,
+      }
+    );
+
+    sectionElements.forEach((section) => observer.observe(section));
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      observer.disconnect();
+    };
+  }, []);
+
+  // Close mobile menu on Escape or viewport expansion
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setMobileMenuOpen(false);
+      }
+    };
 
-  const navLinks = [
-    { name: 'About', href: '#about', id: 'about' },
-    { name: 'Skills', href: '#skills', id: 'skills' },
-    { name: 'Projects', href: '#projects', id: 'projects' },
-    { name: 'GitHub', href: '#github', id: 'github' },
-    { name: 'Contact', href: '#contact', id: 'contact' },
-  ];
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [mobileMenuOpen]);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'glass-nav shadow-lg shadow-black/5 dark:shadow-black/20 py-3.5'
-          : 'bg-transparent py-5'
+          ? 'glass-nav shadow-lg shadow-slate-950/10 dark:shadow-black/40 py-3'
+          : 'bg-slate-50/75 dark:bg-[#050814]/75 backdrop-blur-md border-b border-transparent py-4'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      {/* Accessible Skip Link */}
+      <a
+        href="#home"
+        className="visually-hidden focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-indigo-600 focus:text-white focus:font-semibold focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         {/* Brand / Logo */}
         <a
-          href="#hero"
-          className="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900 dark:text-white"
+          href="#home"
+          className="group flex items-center gap-3 text-slate-900 dark:text-white shrink-0"
         >
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 flex items-center justify-center text-white font-mono text-sm shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-blue-600 to-sky-400 flex items-center justify-center text-white font-mono text-sm font-bold shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform">
             AC
           </div>
           <div className="flex flex-col">
-            <span className="leading-tight group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-              Amit Chavda
+            <span className="text-sm sm:text-base font-extrabold tracking-wider uppercase leading-tight group-hover:text-indigo-600 dark:group-hover:text-sky-400 transition-colors">
+              AMIT CHAVDA
             </span>
-            <span className="text-xs font-mono font-normal text-indigo-600 dark:text-indigo-400">
+            <span className="text-[11px] font-mono text-indigo-600 dark:text-sky-400/90">
               &lt;FullStack /&gt;
             </span>
           </div>
         </a>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1.5 lg:gap-2">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
-                activeSection === link.id
-                  ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 font-semibold'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800/50'
-              }`}
-            >
-              {link.name}
-            </a>
-          ))}
+        {/* Single Semantic Navigation Landmark */}
+        <nav aria-label="Primary" className="primary-nav hidden lg:flex items-center">
+          <ul className="flex items-center gap-1 xl:gap-1.5">
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <li key={link.id}>
+                  <a
+                    href={link.href}
+                    aria-current={isActive ? 'true' : undefined}
+                    className={`px-3 py-2 rounded-xl text-sm font-medium transition-all inline-flex items-center gap-1.5 ${
+                      isActive
+                        ? 'target-current text-indigo-600 dark:text-sky-400 bg-indigo-500/10 dark:bg-sky-400/10 font-bold shadow-[inset_0_0_0_1px_rgba(56,189,248,0.25)]'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/60'
+                    }`}
+                  >
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="w-1.5 h-1.5 rounded-full bg-amber-500 dark:bg-amber-400"
+                      />
+                    )}
+                    <span>{link.name}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </nav>
 
-        {/* Right Action Buttons */}
-        <div className="hidden sm:flex items-center gap-2.5">
-          {/* GitHub quick link */}
+        {/* Right Action Buttons (Desktop) */}
+        <div className="hidden lg:flex items-center gap-2 shrink-0">
           <a
             href={portfolioData.personal.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub Profile"
-            className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800/70 transition-colors"
           >
-            <GithubIcon className="w-5 h-5" />
+            <GithubIcon className="w-4 h-4" />
           </a>
 
-          {/* LinkedIn quick link */}
           <a
             href={portfolioData.personal.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn Profile"
-            className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-sky-400 hover:bg-slate-200/70 dark:hover:bg-slate-800/70 transition-colors"
           >
-            <LinkedinIcon className="w-5 h-5" />
+            <LinkedinIcon className="w-4 h-4" />
           </a>
 
-          {/* Dark / Light Toggle */}
           <button
+            type="button"
             onClick={() => setDarkMode((prev) => !prev)}
-            aria-label="Toggle theme"
-            className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-amber-500 dark:hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
+            aria-pressed={darkMode}
+            className="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:text-amber-500 dark:hover:text-amber-400 hover:bg-slate-200/70 dark:hover:bg-slate-800/70 transition-colors"
           >
-            {darkMode ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-slate-700" />}
+            {darkMode ? (
+              <Sun className="w-4 h-4 text-amber-400" aria-hidden="true" />
+            ) : (
+              <Moon className="w-4 h-4 text-slate-700" aria-hidden="true" />
+            )}
           </button>
 
-          {/* Resume Modal Trigger */}
           <button
+            type="button"
             onClick={onOpenResume}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 shadow-md shadow-indigo-500/20 hover:shadow-indigo-500/30 transition-all hover:-translate-y-0.5 active:translate-y-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-sky-500 shadow-md shadow-indigo-600/25 hover:shadow-sky-500/30 transition-all hover:-translate-y-0.5 active:translate-y-0"
           >
-            <FileText className="w-4 h-4" />
+            <FileText className="w-4 h-4" aria-hidden="true" />
             <span>Resume</span>
           </button>
         </div>
 
-        {/* Mobile controls */}
-        <div className="flex sm:hidden items-center gap-2">
+        {/* Mobile & Tablet Controls */}
+        <div className="flex lg:hidden items-center gap-1.5">
           <button
+            type="button"
             onClick={() => setDarkMode((prev) => !prev)}
-            aria-label="Toggle theme"
-            className="p-2 rounded-lg text-slate-600 dark:text-slate-300"
+            aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
+            aria-pressed={darkMode}
+            className="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800/70 transition-colors"
           >
-            {darkMode ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-slate-700" />}
+            {darkMode ? (
+              <Sun className="w-5 h-5 text-amber-400" aria-hidden="true" />
+            ) : (
+              <Moon className="w-5 h-5 text-slate-700" aria-hidden="true" />
+            )}
           </button>
+
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
-            className="p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation-menu"
+            className="p-2.5 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-800/70 transition-colors"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? (
+              <X className="w-6 h-6" aria-hidden="true" />
+            ) : (
+              <Menu className="w-6 h-6" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown */}
+      {/* Mobile & Tablet Menu Panel */}
       {mobileMenuOpen && (
-        <div className="sm:hidden glass-panel border-b border-slate-200 dark:border-slate-800 px-4 pt-3 pb-5 mt-2 space-y-2">
-          {navLinks.map((link) => (
+        <div
+          id="mobile-navigation-menu"
+          ref={mobileMenuRef}
+          className="lg:hidden glass-panel border-x-0 border-t border-slate-200/80 dark:border-slate-800/80 px-4 pt-3 pb-5 mt-2 shadow-2xl"
+        >
+          <nav aria-label="Mobile Primary">
+            <ul className="space-y-1">
+              {NAV_LINKS.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <li key={link.id}>
+                    <a
+                      href={link.href}
+                      aria-current={isActive ? 'true' : undefined}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-base font-medium transition-colors ${
+                        isActive
+                          ? 'bg-indigo-500/15 text-indigo-600 dark:text-sky-400 font-bold'
+                          : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+                      }`}
+                    >
+                      <span>{link.name}</span>
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="w-2 h-2 rounded-full bg-amber-400"
+                        />
+                      )}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center gap-3">
             <a
-              key={link.name}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800 hover:text-indigo-600 dark:hover:text-indigo-400"
+              href={portfolioData.personal.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub Profile"
+              className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200"
             >
-              {link.name}
+              <GithubIcon className="w-5 h-5" />
             </a>
-          ))}
-          <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <a
+              href={portfolioData.personal.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn Profile"
+              className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200"
+            >
+              <LinkedinIcon className="w-5 h-5" />
+            </a>
             <button
+              type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenResume();
               }}
-              className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 shadow-md"
+              className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-semibold text-white bg-gradient-to-r from-indigo-600 to-blue-600 shadow-md"
             >
-              <FileText className="w-4 h-4" />
+              <FileText className="w-4 h-4" aria-hidden="true" />
               <span>View Resume (PDF)</span>
             </button>
           </div>

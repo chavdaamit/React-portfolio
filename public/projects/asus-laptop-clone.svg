@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="ASUS Laptop Website Clone interface preview">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="50%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg2)"/>
+  <circle cx="620" cy="180" r="170" fill="#0ea5e9" opacity="0.14"/>
+
+  <!-- Browser Frame -->
+  <rect x="44" y="38" width="712" height="424" rx="18" fill="#0b1120" stroke="#1e293b" stroke-width="2"/>
+  <rect x="44" y="38" width="712" height="40" rx="18" fill="#111827"/>
+  <rect x="44" y="60" width="712" height="18" fill="#111827"/>
+  <circle cx="72" cy="58" r="5" fill="#ef4444"/>
+  <circle cx="90" cy="58" r="5" fill="#f59e0b"/>
+  <circle cx="108" cy="58" r="5" fill="#10b981"/>
+  <rect x="200" y="48" width="400" height="20" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <text x="275" y="62" fill="#94a3b8" font-family="monospace" font-size="10.5">jade-pavlova-8f316d.netlify.app</text>
+
+  <!-- ASUS Navbar -->
+  <rect x="64" y="92" width="672" height="38" rx="8" fill="#0f172a"/>
+  <text x="84" y="116" fill="#ffffff" font-family="sans-serif" font-size="15" font-weight="800" letter-spacing="2">ASUS</text>
+  <text x="310" y="115" fill="#cbd5e1" font-family="sans-serif" font-size="11">AI Laptops</text>
+  <text x="395" y="115" fill="#cbd5e1" font-family="sans-serif" font-size="11">ROG Gaming</text>
+  <text x="488" y="115" fill="#cbd5e1" font-family="sans-serif" font-size="11">ZenBook</text>
+  <text x="562" y="115" fill="#cbd5e1" font-family="sans-serif" font-size="11">Accessories</text>
+  <rect x="650" y="101" width="70" height="20" rx="6" fill="#2563eb"/>
+  <text x="664" y="115" fill="#ffffff" font-family="sans-serif" font-size="10" font-weight="bold">Shop Now</text>
+
+  <!-- Hero Showcase -->
+  <rect x="64" y="142" width="672" height="196" rx="14" fill="#090f20" stroke="#1e293b"/>
+  <text x="92" y="182" fill="#38bdf8" font-family="monospace" font-size="11" font-weight="bold">ZENBOOK &amp; ROG SERIES</text>
+  <text x="92" y="216" fill="#f8fafc" font-family="sans-serif" font-size="24" font-weight="800">Built for Creators</text>
+  <text x="92" y="244" fill="#f8fafc" font-family="sans-serif" font-size="24" font-weight="800">&amp; Next-Gen Gaming</text>
+  <text x="92" y="274" fill="#94a3b8" font-family="sans-serif" font-size="12">OLED Display • Intel Core Ultra • Responsive Grid</text>
+  <rect x="92" y="290" width="118" height="30" rx="8" fill="#4f46e5"/>
+  <text x="115" y="309" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="bold">Explore Specs</text>
+
+  <!-- Stylized Laptop Illustration -->
+  <rect x="462" y="164" width="224" height="132" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="472" y="174" width="204" height="112" rx="6" fill="url(#screenGrad)"/>
+  <path d="M510 250 L560 202 L610 245 L645 215 L676 250 L676 286 L472 286 Z" fill="#0f172a" opacity="0.35"/>
+  <polygon points="444,300 704,300 722,316 426,316" fill="#334155"/>
+  <rect x="546" y="304" width="56" height="6" rx="3" fill="#64748b"/>
+
+  <!-- Bottom 3 Product Cards -->
+  <rect x="64" y="352" width="214" height="94" rx="12" fill="#0f172a" stroke="#1e293b"/>
+  <text x="82" y="380" fill="#38bdf8" font-family="monospace" font-size="10">01 // GAMING</text>
+  <text x="82" y="402" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="bold">ROG Strix G16</text>
+  <text x="82" y="424" fill="#94a3b8" font-family="sans-serif" font-size="11">240Hz Nebula Display</text>
+
+  <rect x="293" y="352" width="214" height="94" rx="12" fill="#0f172a" stroke="#1e293b"/>
+  <text x="311" y="380" fill="#818cf8" font-family="monospace" font-size="10">02 // ULTRABOOK</text>
+  <text x="311" y="402" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="bold">ZenBook 14 OLED</text>
+  <text x="311" y="424" fill="#94a3b8" font-family="sans-serif" font-size="11">Ultra-thin AI Laptop</text>
+
+  <rect x="522" y="352" width="214" height="94" rx="12" fill="#0f172a" stroke="#1e293b"/>
+  <text x="540" y="380" fill="#fbbf24" font-family="monospace" font-size="10">03 // CREATOR</text>
+  <text x="540" y="402" fill="#f8fafc" font-family="sans-serif" font-size="14" font-weight="bold">ProArt StudioBook</text>
+  <text x="540" y="424" fill="#94a3b8" font-family="sans-serif" font-size="11">Bootstrap 5 Grid UI</text>
+</svg>

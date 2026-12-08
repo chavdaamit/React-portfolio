@@ -2,240 +2,338 @@ export interface Project {
   id: string;
   title: string;
   description: string;
-  category: 'Full Stack & Backend' | 'Frontend' | 'All';
+  category: 'Full Stack & Backend' | 'Frontend';
   tags: string[];
+  image: string;
+  imageAlt: string;
   githubUrl?: string;
   liveUrl?: string;
   featured: boolean;
   highlights: string[];
 }
 
+export interface SkillItem {
+  name: string;
+  icon: string;
+  tag?: string;
+}
+
 export interface SkillCategory {
-  title: string;
+  id: 'frontend' | 'backend' | 'database' | 'tools';
+  name: string;
+  subtitle: string;
   description: string;
-  skills: {
-    name: string;
-    level: string; // e.g. "Advanced", "Proficient", "Familiar"
-    icon: string;
-  }[];
+  skills: SkillItem[];
+}
+
+export interface ExperienceItem {
+  id: string;
+  period: string;
+  type: 'Education' | 'Practical Projects' | 'Hackathon' | 'Certification';
+  title: string;
+  organization: string;
+  location: string;
+  description: string;
+  highlights: string[];
 }
 
 export const portfolioData = {
   personal: {
-    name: "Amit Chavda",
-    title: "Full Stack & MERN Developer",
-    email: "adchavda7777@gmail.com",
-    phone: "+91 7984656852",
-    rawPhone: "7984656852",
-    location: "Bhavnagar, Gujarat, India",
-    githubUsername: "chavdaamit",
-    githubUrl: "https://github.com/chavdaamit",
-    linkedinUrl: "https://www.linkedin.com/in/amit1201/",
-    whatsappUrl: "https://wa.me/917984656852",
-    avatarUrl: "https://avatars.githubusercontent.com/u/215827427?v=4",
-    resumePdfUrl: "/AMIT_CHAVDA_Resume.pdf",
+    name: 'Amit Chavda',
+    title: 'Full Stack Developer',
+    careerLevel: 'Fresher / Entry-Level Developer',
+    focus: 'React.js, Redux, Node.js, Express.js, MongoDB & REST APIs',
+    email: 'adchavda7777@gmail.com',
+    phone: '+91 7984656852',
+    rawPhone: '7984656852',
+    location: 'Bhavnagar, Gujarat, India',
+    githubUsername: 'chavdaamit',
+    githubUrl: 'https://github.com/chavdaamit',
+    linkedinUrl: 'https://www.linkedin.com/in/amit1201/',
+    whatsappUrl: 'https://wa.me/917984656852',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/215827427?v=4',
+    resumePdfUrl: '/AMIT_CHAVDA_Resume.pdf',
     summary:
-      "Passionate Full Stack Developer skilled in HTML, CSS, JavaScript, TypeScript, React, Node.js, Express.js, MongoDB, and REST APIs. Experienced in building responsive, scalable, and user-centric web applications with clean architecture and modern developer tooling.",
+      'Entry-level Full Stack Developer based in Bhavnagar, Gujarat, focusing on React.js, Redux, Node.js, Express.js, MongoDB, Mongoose, and REST APIs. Passionate about building responsive websites and clean database-driven web applications.',
     typingRoles: [
-      "Full Stack Web Developer",
-      "MERN Stack Specialist",
-      "RESTful API Architect",
-      "TypeScript & React Enthusiast"
+      'Full Stack Developer',
+      'MERN Stack Developer',
+      'React.js & Redux Builder',
+      'Node.js & REST API Developer',
     ],
     stats: [
-      { label: "Public Repositories", value: "79+" },
-      { label: "Hackathon Participant", value: "Tech Wars 2026" },
-      { label: "Core Specialization", value: "MERN Stack" },
-      { label: "Live Projects Built", value: "10+" }
-    ]
+      { label: 'Core Specialization', value: 'MERN Stack' },
+      { label: 'Training Program', value: '2025–Present' },
+      { label: 'Hackathon', value: 'Tech Wars 2026' },
+      { label: 'Featured Projects', value: '6 Built' },
+    ],
   },
 
   education: [
     {
-      institution: "Red & White Skill Education",
-      course: "Full Stack Web Development",
-      location: "Bhavnagar, Gujarat",
-      status: "Professional Training",
+      institution: 'Red & White Skill Education',
+      course: 'Full Stack Web Development',
+      location: 'Bhavnagar, Gujarat',
+      period: '2025 – Present',
+      status: 'Ongoing Training',
       description:
-        "Comprehensive hands-on training focusing on end-to-end full stack development: React frontend architecture, Node.js & Express RESTful services, MongoDB data modeling, and industry-standard deployment practices."
-    }
+        'Hands-on coursework covering HTML5, CSS3, Bootstrap, JavaScript, React.js, Redux, Node.js, Express.js, MongoDB, Mongoose, REST APIs, and Git & GitHub workflows.',
+    },
   ],
+
+  experienceTimeline: [
+    {
+      id: 'rw-skill-education',
+      period: '2025 – Present',
+      type: 'Education',
+      title: 'Full Stack Development Course',
+      organization: 'Red & White Skill Education',
+      location: 'Bhavnagar, Gujarat, India',
+      description:
+        'Completing practical Full Stack Development training focused on building responsive frontends, RESTful APIs, and database-backed applications.',
+      highlights: [
+        'Frontend development with HTML5, CSS3, Bootstrap, JavaScript, React.js, and Redux',
+        'Backend & API engineering with Node.js, Express.js, JWT authentication, and REST APIs',
+        'Database design and CRUD operations using MongoDB and Mongoose ODM',
+      ],
+    },
+    {
+      id: 'practical-projects',
+      period: '2025 – Present',
+      type: 'Practical Projects',
+      title: 'Practical React.js & Node.js Project Development',
+      organization: 'Coursework & Self-Driven Projects (GitHub)',
+      location: 'Bhavnagar, Gujarat, India',
+      description:
+        'Built and published practical full stack, backend API, and responsive frontend projects on GitHub, with live frontend deployments on Netlify.',
+      highlights: [
+        'Created Food Ordering REST API, Secure JWT Auth System, and Event Management System with Node.js, Express.js & MongoDB',
+        'Built an interactive React E-Commerce application with dynamic filtering and cart state',
+        'Deployed responsive Bootstrap & CSS Grid sites (ASUS Laptop Clone & Archivanta Portal) on Netlify',
+      ],
+    },
+    {
+      id: 'tech-wars-2026',
+      period: '2026',
+      type: 'Hackathon',
+      title: 'Tech Wars 2026 Hackathon',
+      organization: 'Tech Wars',
+      location: 'Gujarat, India',
+      description:
+        'Participated in a competitive coding hackathon, collaborating under time constraints to design and build functional software solutions.',
+      highlights: [
+        'Practiced rapid prototyping, debugging, and collaborative problem-solving',
+        'Applied full stack architecture concepts in a fast-paced team environment',
+      ],
+    },
+    {
+      id: 'future-forward',
+      period: '2025 – 2026',
+      type: 'Certification',
+      title: 'Future Forward Certificate',
+      organization: 'Design + Development Initiative',
+      location: 'Bhavnagar, Gujarat',
+      description:
+        'Earned certification recognizing practical proficiency in responsive web design, modern UI layout implementation, and backend integration.',
+      highlights: [
+        'Responsive layouts using semantic HTML5, CSS Grid, Flexbox, and Bootstrap',
+        'Client-server data integration fundamentals',
+      ],
+    },
+  ] as ExperienceItem[],
 
   certifications: [
     {
-      title: "Tech Wars 2026 Hackathon",
-      organization: "Tech Wars",
-      role: "Hackathon Participant & Innovator",
-      year: "2026",
-      description: "Collaborated under pressure to design, architect, and deliver real-world software solutions."
+      title: 'Tech Wars 2026 Hackathon',
+      organization: 'Tech Wars',
+      role: 'Hackathon Participant & Innovator',
+      year: '2026',
+      description:
+        'Collaborated under pressure to design, architect, and deliver practical software solutions.',
     },
     {
-      title: "Future Forward Certificate",
-      organization: "Design + Development Initiative",
-      role: "Design & Full Stack Engineering",
-      year: "2025-2026",
-      description: "Certified proficiency in responsive web design, modern UI engineering, and backend integration."
-    }
+      title: 'Future Forward Certificate',
+      organization: 'Design + Development Initiative',
+      role: 'Design & Full Stack Engineering',
+      year: '2025–2026',
+      description:
+        'Certified proficiency in responsive web design, modern UI engineering, and backend integration.',
+    },
   ],
 
   languages: [
-    { name: "English", proficiency: "Intermediate (Professional Working)" },
-    { name: "Hindi", proficiency: "Native / Bilingual" },
-    { name: "Gujarati", proficiency: "Native / Bilingual" }
+    { name: 'English', proficiency: 'Professional Working' },
+    { name: 'Hindi', proficiency: 'Native / Bilingual' },
+    { name: 'Gujarati', proficiency: 'Native / Bilingual' },
   ],
 
   skillsCategories: [
     {
-      id: "frontend",
-      name: "Frontend Development",
-      description: "Building fast, dynamic, and accessible interfaces",
+      id: 'frontend',
+      name: 'Frontend',
+      subtitle: 'UI & Client Layer',
+      description: 'Building responsive, accessible interfaces and interactive React applications.',
       skills: [
-        { name: "React.js", level: "Proficient", icon: "react" },
-        { name: "TypeScript", level: "Proficient", icon: "typescript" },
-        { name: "JavaScript (ES6+)", level: "Advanced", icon: "javascript" },
-        { name: "Bootstrap 5", level: "Advanced", icon: "bootstrap" },
-        { name: "HTML5 & Semantic Web", level: "Advanced", icon: "html" },
-        { name: "CSS3 & Modern Layouts", level: "Advanced", icon: "css" },
-        { name: "Responsive UI/UX", level: "Advanced", icon: "layout" }
-      ]
+        { name: 'HTML5', icon: 'html', tag: 'Semantic Markup' },
+        { name: 'CSS3', icon: 'css', tag: 'Grid & Flexbox' },
+        { name: 'Bootstrap', icon: 'bootstrap', tag: 'Responsive UI' },
+        { name: 'JavaScript', icon: 'javascript', tag: 'ES6+ & DOM' },
+        { name: 'React.js', icon: 'react', tag: 'Components & Hooks' },
+        { name: 'Redux', icon: 'redux', tag: 'State Management' },
+        { name: 'TypeScript', icon: 'typescript', tag: 'Typed JavaScript' },
+      ],
     },
     {
-      id: "backend",
-      name: "Backend & APIs",
-      description: "Server architecture, authentication, and secure endpoints",
+      id: 'backend',
+      name: 'Backend',
+      subtitle: 'Server & APIs',
+      description: 'Designing structured REST APIs, middleware routes, and secure auth flows.',
       skills: [
-        { name: "Node.js", level: "Proficient", icon: "nodejs" },
-        { name: "Express.js", level: "Proficient", icon: "express" },
-        { name: "RESTful API Design", level: "Advanced", icon: "api" },
-        { name: "JWT Authentication", level: "Proficient", icon: "shield" },
-        { name: "CRUD Architecture", level: "Advanced", icon: "database" },
-        { name: "EJS Templating", level: "Proficient", icon: "code" },
-        { name: "Middleware & Security", level: "Proficient", icon: "lock" }
-      ]
+        { name: 'Node.js', icon: 'nodejs', tag: 'Server Runtime' },
+        { name: 'Express.js', icon: 'express', tag: 'Web Framework' },
+        { name: 'REST APIs', icon: 'api', tag: 'JSON Endpoints' },
+        { name: 'JWT Authentication', icon: 'shield', tag: 'Token Auth' },
+        { name: 'EJS Templating', icon: 'code', tag: 'Server Views' },
+        { name: 'Bcrypt & Middleware', icon: 'lock', tag: 'Route Security' },
+      ],
     },
     {
-      id: "database",
-      name: "Database & Cloud",
-      description: "Data modeling, storage, and hosting solutions",
+      id: 'database',
+      name: 'Database',
+      subtitle: 'Persistence & Hosting',
+      description: 'Schema design, CRUD persistence, media storage, and cloud deployment.',
       skills: [
-        { name: "MongoDB", level: "Proficient", icon: "database" },
-        { name: "Mongoose ODM", level: "Proficient", icon: "code" },
-        { name: "Cloudinary", level: "Proficient", icon: "cloud" },
-        { name: "Render", level: "Proficient", icon: "server" },
-        { name: "Vercel & Netlify", level: "Proficient", icon: "globe" }
-      ]
+        { name: 'MongoDB', icon: 'mongodb', tag: 'NoSQL Database' },
+        { name: 'Mongoose', icon: 'mongoose', tag: 'ODM & Schemas' },
+        { name: 'Cloudinary', icon: 'cloud', tag: 'Media Storage' },
+        { name: 'Render', icon: 'server', tag: 'Backend Hosting' },
+        { name: 'Vercel & Netlify', icon: 'globe', tag: 'Web Deployment' },
+      ],
     },
     {
-      id: "tools",
-      name: "Tools, AI & DevOps",
-      description: "Version control and cutting-edge productivity tools",
+      id: 'tools',
+      name: 'Tools',
+      subtitle: 'Development Workflow',
+      description: 'Version control, API endpoint testing, and modern developer tooling.',
       skills: [
-        { name: "Git & GitHub", level: "Advanced", icon: "git" },
-        { name: "Postman", level: "Proficient", icon: "send" },
-        { name: "VS Code & Cursor AI", level: "Advanced", icon: "terminal" },
-        { name: "GitHub Copilot", level: "Proficient", icon: "bot" },
-        { name: "Claude & ChatGPT", level: "Proficient", icon: "sparkles" },
-        { name: "Perplexity AI", level: "Proficient", icon: "search" }
-      ]
-    }
-  ],
+        { name: 'Git', icon: 'git', tag: 'Version Control' },
+        { name: 'GitHub', icon: 'github', tag: 'Code Hosting' },
+        { name: 'VS Code', icon: 'terminal', tag: 'Code Editor' },
+        { name: 'Postman', icon: 'send', tag: 'API Testing' },
+        { name: 'Cursor AI', icon: 'sparkles', tag: 'AI IDE' },
+        { name: 'GitHub Copilot', icon: 'bot', tag: 'Code Assistant' },
+      ],
+    },
+  ] as SkillCategory[],
 
-  projects: ([
+  projects: [
     {
-      id: "food-ordering-api",
-      title: "Food Ordering REST API",
-      category: "Full Stack & Backend",
+      id: 'food-ordering-api',
+      title: 'Food Ordering REST API',
+      category: 'Full Stack & Backend',
       featured: true,
+      image: '/projects/food-ordering-api.svg',
+      imageAlt: 'Food Ordering REST API endpoint tester and JSON order response preview',
       description:
-        "Comprehensive RESTful backend architecture built for an on-demand food delivery and restaurant ecosystem. Includes token-based user authentication, role-based controls, restaurant directory, menu management, order placement, and full CRUD operations.",
-      tags: ["Node.js", "Express.js", "MongoDB", "Mongoose", "JWT", "REST API", "Postman"],
-      githubUrl: "https://github.com/chavdaamit/node.js/tree/main/food_order",
+        'RESTful backend architecture built for a food delivery and restaurant ecosystem. Includes JWT-based user authentication, role-based controls, restaurant directory, menu management, order placement, and CRUD operations.',
+      tags: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT', 'REST APIs', 'Postman'],
+      githubUrl: 'https://github.com/chavdaamit/node.js/tree/main/food_order',
       highlights: [
-        "Secure user signup, login & session verification via JWT",
-        "Complete CRUD routes for restaurants, dishes, and orders",
-        "Mongoose schema validations and relationship modeling",
-        "Well-tested with Postman collections"
-      ]
+        'User signup, login & token verification via JWT',
+        'CRUD routes for restaurants, menu items, and orders',
+        'Mongoose schema validation and relationship modeling',
+        'Tested across endpoints with Postman',
+      ],
     },
     {
-      id: "asus-laptop-clone",
-      title: "ASUS Laptop Website Clone",
-      category: "Frontend",
+      id: 'asus-laptop-clone',
+      title: 'ASUS Laptop Website Clone',
+      category: 'Frontend',
       featured: true,
+      image: '/projects/asus-laptop-clone.svg',
+      imageAlt: 'ASUS Laptop Website Clone responsive storefront interface preview',
       description:
-        "Pixel-perfect responsive showcase website clone for ASUS ROG & ZenBook laptops. Built with rich multimedia sections, fluid product specs grids, smooth navigation, and a modern mobile-first design.",
-      tags: ["HTML5", "CSS3", "JavaScript", "Bootstrap 5", "Responsive Web Design"],
-      liveUrl: "https://jade-pavlova-8f316d.netlify.app/",
-      githubUrl: "https://github.com/chavdaamit/asus-laptop",
+        'Responsive showcase website clone for ASUS ROG & ZenBook laptops featuring structured product sections, specification grids, smooth navigation, and a mobile-first layout.',
+      tags: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap', 'Responsive Web Design'],
+      liveUrl: 'https://jade-pavlova-8f316d.netlify.app/',
+      githubUrl: 'https://github.com/chavdaamit/asus-laptop',
       highlights: [
-        "Fully responsive layout adapting from mobile screens to 4K displays",
-        "Product feature showcase and specifications matrix",
-        "Interactive navigation bar, sliders, and dynamic elements",
-        "High performance and deployed on Netlify"
-      ]
+        'Responsive layout adapting from mobile to desktop displays',
+        'Product showcase sections and specification grid',
+        'Interactive navigation bar and layout components',
+        'Deployed live on Netlify',
+      ],
     },
     {
-      id: "jwt-authentication",
-      title: "Secure JWT Authentication System",
-      category: "Full Stack & Backend",
+      id: 'jwt-authentication',
+      title: 'Secure JWT Authentication System',
+      category: 'Full Stack & Backend',
       featured: true,
+      image: '/projects/jwt-authentication.svg',
+      imageAlt: 'Secure JWT Authentication System bcrypt and token verification pipeline preview',
       description:
-        "Production-ready authentication and authorization microservice using Node.js, Express, and MongoDB. Implements password encryption with bcrypt, JWT token signing & verification, and custom route guard middleware.",
-      tags: ["Node.js", "Express.js", "MongoDB", "JWT", "Bcrypt", "Security"],
-      githubUrl: "https://github.com/chavdaamit/node.js/tree/main/auth_login",
+        'Modular authentication and authorization service built with Node.js, Express.js, and MongoDB. Implements password hashing with bcrypt, JWT signing & verification, and route guard middleware.',
+      tags: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT', 'Bcrypt'],
+      githubUrl: 'https://github.com/chavdaamit/node.js/tree/main/auth_login',
       highlights: [
-        "One-way cryptographic password hashing using bcrypt",
-        "Stateless token-based authentication with expiration logic",
-        "Reusable authorization middleware for protected endpoints",
-        "Error handling pipeline preventing sensitive info leakage"
-      ]
+        'Cryptographic password hashing using bcrypt',
+        'Stateless token authentication with expiration handling',
+        'Reusable authorization middleware for protected routes',
+        'Structured error handling without leaking sensitive details',
+      ],
     },
     {
-      id: "ecommerce-project",
-      title: "Full-Featured E-Commerce Platform",
-      category: "Full Stack & Backend",
+      id: 'ecommerce-project',
+      title: 'Full-Featured E-Commerce Platform',
+      category: 'Full Stack & Backend',
       featured: true,
+      image: '/projects/ecommerce-project.svg',
+      imageAlt: 'Full-Featured E-Commerce Platform catalog and shopping cart UI preview',
       description:
-        "Interactive web application engineered for online retail. Features dynamic catalog filtering, instant cart management, item quantity modification, and persistent order summaries.",
-      tags: ["React", "JavaScript", "Bootstrap", "REST API", "State Management"],
-      githubUrl: "https://github.com/chavdaamit/E-commerce-project",
+        'Interactive online retail web application featuring catalog filtering, cart management, item quantity updates, and dynamic order total calculations.',
+      tags: ['React.js', 'JavaScript', 'Bootstrap', 'REST APIs', 'State Management'],
+      githubUrl: 'https://github.com/chavdaamit/E-commerce-project',
       highlights: [
-        "Dynamic cart calculation with real-time tax and price updates",
-        "Product categorization and live keyword search filter",
-        "Modular component hierarchy with predictable state",
-        "Responsive shopping UI crafted for mobile and desktop"
-      ]
+        'Dynamic cart calculation with real-time item updates',
+        'Product categorization and keyword search filtering',
+        'Modular React component hierarchy',
+        'Responsive shopping UI for mobile and desktop',
+      ],
     },
     {
-      id: "html-css-exam-showcase",
-      title: "Responsive Web Portal Showcase",
-      category: "Frontend",
+      id: 'html-css-exam-showcase',
+      title: 'Responsive Web Portal Showcase',
+      category: 'Frontend',
       featured: false,
+      image: '/projects/web-portal-showcase.svg',
+      imageAlt: 'Archivanta Responsive Web Portal CSS Grid showcase preview',
       description:
-        "Modern multi-section web application built to demonstrate advanced CSS grid layouts, responsive flexbox patterns, typography hierarchies, and mobile responsiveness.",
-      tags: ["HTML5", "CSS3", "Flexbox", "CSS Grid", "Netlify"],
-      liveUrl: "https://graceful-naiad-6cc6eb.netlify.app/",
-      githubUrl: "https://github.com/chavdaamit/html-css-exam",
+        'Multi-section responsive web portal (Archivanta) built to demonstrate structured CSS Grid layouts, Flexbox alignment, typography hierarchy, and mobile responsiveness.',
+      tags: ['HTML5', 'CSS3', 'Bootstrap', 'Flexbox', 'CSS Grid', 'Netlify'],
+      liveUrl: 'https://graceful-naiad-6cc6eb.netlify.app/',
+      githubUrl: 'https://github.com/chavdaamit/html-css-exam',
       highlights: [
-        "Semantic HTML5 structure optimized for SEO and readability",
-        "Fluid CSS Grid and media query breakpoints",
-        "Live deployed on Netlify with fast initial load"
-      ]
+        'Semantic HTML5 structure for readability and accessibility',
+        'Fluid CSS Grid and responsive media query breakpoints',
+        'Deployed live on Netlify',
+      ],
     },
     {
-      id: "event-management",
-      title: "Event Management Practical System",
-      category: "Full Stack & Backend",
+      id: 'event-management',
+      title: 'Event Management Practical System',
+      category: 'Full Stack & Backend',
       featured: false,
+      image: '/projects/event-management.svg',
+      imageAlt: 'Event Management Practical System schedule and attendee API preview',
       description:
-        "Backend management system for scheduling events, tracking attendees, and managing calendar registrations with MongoDB persistence.",
-      tags: ["Node.js", "Express.js", "MongoDB", "REST APIs"],
-      githubUrl: "https://github.com/chavdaamit/Event-management-practical",
+        'Backend management system for scheduling events, tracking attendees, and managing registrations with MongoDB and Mongoose persistence.',
+      tags: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'REST APIs'],
+      githubUrl: 'https://github.com/chavdaamit/Event-management-practical',
       highlights: [
-        "Event creation, edit, deletion, and attendee tracking",
-        "Robust validation and status updates",
-        "Structured RESTful API endpoints"
-      ]
-    }
-  ] as Project[])
+        'Event creation, editing, deletion, and attendee tracking',
+        'Schema validation and registration status updates',
+        'Structured RESTful API endpoints',
+      ],
+    },
+  ] as Project[],
 };
